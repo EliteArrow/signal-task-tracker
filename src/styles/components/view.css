@@ -1,0 +1,287 @@
+/* =============================================================================
+   Views — daily list / weekly + monthly grids.
+   Week cells are taller (DnD board feel). Day cells have a "+ Add task" button.
+   Drag-and-drop visuals included.
+   ============================================================================= */
+.view-region {
+  min-height: 240px;
+}
+
+.view-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: 0 var(--s-1) var(--s-2);
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: var(--s-2);
+}
+.view-meta__title { font-size: var(--fs-h3); font-weight: var(--fw-semibold); }
+.view-meta__sub { font-family: var(--font-mono); font-size: var(--fs-caption); color: var(--text-tertiary); }
+
+/* ---------- Empty state ---------- */
+.day-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-3);
+  color: var(--text-tertiary);
+  text-align: center;
+  padding: var(--s-12) var(--s-4);
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-default);
+  border-radius: var(--r-lg);
+}
+.day-empty .material-symbols-rounded {
+  font-size: 48px;
+  color: var(--border-strong);
+}
+.day-empty__title {
+  color: var(--text-secondary);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-body-lg);
+}
+.day-empty__hint { font-size: var(--fs-body-sm); max-width: 36ch; }
+
+/* =============================================================================
+   Weekly grid — taller cells (Jira-board feel), drag-and-drop enabled.
+   ============================================================================= */
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--s-2);
+}
+@media (max-width: 900px) {
+  .week-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 500px) {
+  .week-grid { grid-template-columns: 1fr; }
+}
+
+.day-cell {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-lg);
+  padding: var(--s-3);
+  min-height: 320px;                          /* taller — Jira-style */
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  transition:
+    border-color var(--dur-fast),
+    background var(--dur-fast),
+    box-shadow var(--dur-fast);
+  position: relative;
+}
+@media (min-width: 1280px) {
+  .day-cell { min-height: 380px; }
+}
+.day-cell:hover { border-color: var(--border-default); background: var(--bg-elevated); }
+.day-cell--today {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 1px var(--brand-border);
+}
+
+/* Drop-zone state during drag */
+.day-cell.drag-over {
+  border-color: var(--brand);
+  border-style: dashed;
+  background: var(--brand-soft);
+  box-shadow: 0 0 0 2px var(--brand);
+}
+
+/* ---------- Cell header ---------- */
+.day-cell__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text-tertiary);
+  gap: var(--s-2);
+}
+.day-cell__head-left {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--s-2);
+}
+.day-cell__dow {
+  font-size: var(--fs-overline);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.day-cell--today .day-cell__dow { color: var(--brand); }
+.day-cell__date {
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+}
+.day-cell__add {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-sm);
+  border: 1px dashed var(--border-default);
+  background: transparent;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast);
+  flex-shrink: 0;
+}
+.day-cell__add .material-symbols-rounded { font-size: 18px; }
+.day-cell__add:hover {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+  border-style: solid;
+  color: var(--brand);
+}
+
+/* ---------- Tasks list inside cell ---------- */
+.day-cell__tasks {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: var(--s-1);
+  flex: 1;
+}
+.day-cell__task {
+  display: grid;
+  grid-template-columns: 6px 1fr;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--fs-body-sm);
+  line-height: 1.35;
+  padding: var(--s-2) var(--s-2);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-sm);
+  color: var(--text-secondary);
+  cursor: grab;
+  user-select: none;
+  transition: background var(--dur-fast), border-color var(--dur-fast), opacity var(--dur-fast);
+}
+.day-cell__task:hover {
+  background: var(--bg-overlay);
+  border-color: var(--border-default);
+}
+.day-cell__task.dragging {
+  opacity: 0.35;
+  cursor: grabbing;
+}
+.day-cell__task-dot {
+  width: 6px; height: 6px; border-radius: var(--r-pill);
+  background: var(--priority-p3);
+}
+.day-cell__task-text {
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.day-cell__task[data-prio="p1"] .day-cell__task-dot { background: var(--priority-p1); }
+.day-cell__task[data-prio="p2"] .day-cell__task-dot { background: var(--priority-p2); }
+.day-cell__task[data-prio="p3"] .day-cell__task-dot { background: var(--priority-p3); }
+.day-cell__task[data-prio="p4"] .day-cell__task-dot { background: var(--priority-p4); }
+.day-cell__task--done .day-cell__task-text {
+  text-decoration: line-through; color: var(--text-tertiary);
+}
+.day-cell__more { font-size: var(--fs-caption); color: var(--text-tertiary); padding-left: var(--s-1); }
+
+/* =============================================================================
+   Monthly grid
+   ============================================================================= */
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+.month-grid__dow {
+  font-size: var(--fs-overline);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--text-tertiary);
+  padding: var(--s-2) 0;
+}
+.month-cell {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-sm);
+  padding: var(--s-2);
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  position: relative;
+  transition: background var(--dur-fast), border-color var(--dur-fast);
+}
+.month-cell:hover { background: var(--bg-elevated); border-color: var(--border-default); }
+.month-cell.drag-over {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+  border-style: dashed;
+}
+.month-cell--other-month { opacity: 0.4; }
+.month-cell--today {
+  border-color: var(--brand);
+  border-width: 2px;
+  padding: calc(var(--s-2) - 1px);
+}
+.month-cell__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-1);
+}
+.month-cell__date {
+  font-family: var(--font-mono);
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+}
+.month-cell--today .month-cell__date { color: var(--brand); }
+
+/* + button on month cell (visible on hover) */
+.month-cell__add {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--r-sm);
+  border: 1px dashed var(--border-default);
+  background: transparent;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--dur-fast), background var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast);
+  flex-shrink: 0;
+}
+.month-cell__add .material-symbols-rounded { font-size: 14px; }
+.month-cell:hover .month-cell__add { opacity: 1; }
+.month-cell__add:hover {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+  border-style: solid;
+  color: var(--brand);
+  opacity: 1;
+}
+.month-cell--other-month .month-cell__add { display: none; }
+
+.month-cell__dots {
+  display: flex;
+  gap: 3px;
+  margin-top: auto;
+  flex-wrap: wrap;
+}
+.month-cell__dot { width: 5px; height: 5px; border-radius: var(--r-pill); }
+.month-cell__dot[data-prio="p1"] { background: var(--priority-p1); }
+.month-cell__dot[data-prio="p2"] { background: var(--priority-p2); }
+.month-cell__dot[data-prio="p3"] { background: var(--priority-p3); }
+.month-cell__dot[data-prio="p4"] { background: var(--priority-p4); }
+.month-cell__dot[data-done="true"] { background: var(--success-500); }
+.month-cell__more {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-tertiary);
+  margin-left: 2px;
+  align-self: center;
+}

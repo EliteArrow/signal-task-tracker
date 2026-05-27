@@ -1,0 +1,96 @@
+/* =============================================================================
+   Stats — compact pills on home.
+   ============================================================================= */
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-4);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-pill);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-medium);
+  color: var(--text-secondary);
+  transition: background var(--dur-fast), border-color var(--dur-fast);
+}
+.stat-pill:hover { background: var(--bg-elevated); border-color: var(--border-default); }
+
+.stat-pill__icon { font-size: 18px !important; flex-shrink: 0; }
+.stat-pill__value {
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+  font-weight: var(--fw-bold);
+}
+.stat-pill__label { color: var(--text-tertiary); }
+
+/* Streak — bright teal (was amber/yellow). Value uses a gradient fill. */
+.stat-pill--streak {
+  background: linear-gradient(135deg, rgba(20,184,166,0.06), rgba(94,234,212,0.02));
+  border-color: rgba(20,184,166,0.20);
+}
+.stat-pill--streak .stat-pill__icon {
+  color: var(--teal-300);
+  filter: drop-shadow(0 0 10px var(--accent-glow));
+}
+.stat-pill--streak .stat-pill__value {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: var(--fw-bold);
+}
+
+/* Level (still rendered if reintroduced) — teal too. */
+.stat-pill--level .stat-pill__icon { color: var(--teal-300); }
+.stat-pill--level .stat-pill__value {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.stat-pill--done .stat-pill__icon { color: var(--success-400); }
+.stat-pill--done .stat-pill__value { color: var(--success-400); }
+
+/* =============================================================================
+   Progress pill — Today's completion percentage with a teal fill bar.
+   ============================================================================= */
+.stat-pill--progress {
+  padding: var(--s-2) var(--s-3);
+  gap: var(--s-3);
+}
+.stat-pill--progress .stat-pill__icon { color: var(--accent); }
+.stat-pill__bar {
+  position: relative;
+  width: 80px;
+  height: 6px;
+  background: var(--bg-elevated);
+  border-radius: var(--r-pill);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.stat-pill__bar-fill {
+  position: absolute;
+  inset: 0;
+  width: 0;
+  background: var(--accent-gradient);
+  border-radius: var(--r-pill);
+  transition: width var(--dur-base) var(--ease-out);
+}
+.stat-pill__value--ratio {
+  font-family: var(--font-mono);
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 640px) {
+  .stat-pill__bar { width: 56px; }
+}

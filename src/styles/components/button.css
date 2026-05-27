@@ -1,0 +1,64 @@
+/* =============================================================================
+   Buttons — primary uses crimson brand; secondary/ghost match dark surfaces.
+   ============================================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  height: 40px;
+  padding: 0 var(--s-4);
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-semibold);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background var(--dur-fast) var(--ease-std),
+    border-color var(--dur-fast) var(--ease-std),
+    color var(--dur-fast) var(--ease-std),
+    transform var(--dur-fast) var(--ease-std),
+    box-shadow var(--dur-base) var(--ease-std);
+}
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn .material-symbols-rounded { font-size: 18px; }
+
+.btn-primary {
+  background: var(--brand);
+  color: var(--text-on-brand);
+}
+.btn-primary:hover  { background: var(--brand-hover); box-shadow: var(--shadow-glow); }
+.btn-primary:active { background: var(--brand-active); }
+
+.btn-secondary {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border-color: var(--border-default);
+}
+.btn-secondary:hover { background: var(--bg-overlay); border-color: var(--border-strong); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+.btn-ghost:hover { background: var(--bg-hover); color: var(--text-primary); }
+
+.btn-danger {
+  background: var(--danger-500);
+  color: #fff;
+}
+.btn-danger:hover { filter: brightness(1.08); }
+
+.btn-sm { height: 32px; padding: 0 var(--s-3); font-size: var(--fs-caption); }
+.btn-lg { height: 48px; padding: 0 var(--s-5); font-size: var(--fs-body); }
+
+.btn-icon {
+  width: 40px; padding: 0;
+}
+.btn-icon.btn-sm { width: 32px; }
+.btn-icon.btn-lg { width: 48px; }

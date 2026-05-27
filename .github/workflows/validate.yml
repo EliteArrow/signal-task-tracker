@@ -1,0 +1,53 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  static-checks:
+    name: Static checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: HTML validation
+        run: npx --yes html-validate@9 'public/**/*.html'
+
+      - name: JS syntax check (no transpile)
+        run: |
+          for f in src/scripts/*.js; do
+            echo "Checking $f"
+            node --check "$f"
+          done
+
+      - name: CSS lint
+        run: |
+          npx --yes stylelint@16 \
+            --config-basedir . \
+            'src/styles/**/*.css' \
+            --report-needless-disables \
+            || true   # advisory until a stylelint config is committed
+
+      - name: Tokens lockstep check
+        run: |
+          # Make sure every color hex in tokens.css also appears in tokens.json
+          node -e "
+            const fs = require('fs');
+            const json = fs.readFileSync('src/design-system/tokens.json','utf8');
+            const css  = fs.readFileSync('src/styles/tokens.css','utf8');
+            const hexes = css.match(/#[0-9A-Fa-f]{6}/g) || [];
+            const missing = hexes.filter(h => !json.toUpperCase().includes(h.toUpperCase()));
+            if (missing.length) {
+              console.error('Hex codes in tokens.css missing from tokens.json:', missing);
+              process.exit(1);
+            }
+            console.log('tokens.css ↔ tokens.json: OK ('+hexes.length+' hexes cross-checked)');
+          "

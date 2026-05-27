@@ -1,0 +1,56 @@
+/* =============================================================================
+   Tabs — Netflix-style. Subtle but bold. Red underline on active.
+   ============================================================================= */
+.tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  height: 100%;
+}
+
+.tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  height: 100%;
+  padding: 0 var(--s-3);
+  border: 0;
+  background: transparent;
+  color: var(--text-tertiary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-std);
+}
+.tab .material-symbols-rounded { font-size: 18px; opacity: 0.8; }
+.tab:hover { color: var(--text-secondary); }
+
+.tab[aria-current="page"] {
+  color: var(--text-primary);
+}
+.tab[aria-current="page"] .material-symbols-rounded { opacity: 1; color: var(--brand); }
+.tab[aria-current="page"]::after {
+  content: '';
+  position: absolute;
+  left: var(--s-3);
+  right: var(--s-3);
+  bottom: -1px;
+  height: 3px;
+  background: var(--brand);
+  border-radius: var(--r-sm) var(--r-sm) 0 0;
+  box-shadow: 0 -8px 24px var(--brand-glow);
+  animation: tab-underline var(--dur-base) var(--ease-spring);
+}
+
+@keyframes tab-underline {
+  from { transform: scaleX(0.4); opacity: 0; }
+  to   { transform: scaleX(1);   opacity: 1; }
+}
+
+@media (max-width: 480px) {
+  .tab { padding: 0 var(--s-2); font-size: var(--fs-caption); }
+  .tab .material-symbols-rounded { display: none; }
+}

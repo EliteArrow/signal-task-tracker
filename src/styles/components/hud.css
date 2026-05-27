@@ -1,0 +1,189 @@
+/* =============================================================================
+   HUD — Signal DS status bar lite (XP / Streak / Today / Combo)
+   Mobile: 2-column compact grid. Desktop: 4 across.
+   ============================================================================= */
+.hud {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-2);
+  padding: var(--s-3);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-lg);
+}
+@media (min-width: 768px) {
+  .hud {
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: var(--s-3);
+    padding: var(--s-3);
+  }
+}
+
+.hud__cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1_5);
+  padding: var(--s-3);
+  background: var(--bg-elevated);
+  border-radius: var(--r-md);
+  min-width: 0;
+}
+
+.hud__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+.hud__head strong {
+  font-family: var(--font-sans);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ---------- XP cell ---------- */
+.hud__xp .hud__head strong { color: var(--violet-300); }
+.hud__xp-bar {
+  position: relative;
+  height: 8px;
+  background: var(--neutral-800);
+  border-radius: var(--r-pill);
+  overflow: hidden;
+}
+.hud__xp-bar .fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--violet-500), var(--mint-500));
+  border-radius: var(--r-pill);
+  transition: width var(--dur-reward3) var(--ease-elastic);
+  position: relative;
+}
+.hud__xp-bar .fill::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  animation: hud-shimmer 2.4s linear infinite;
+}
+@keyframes hud-shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+.hud__xp-meta {
+  font-size: var(--fs-caption);
+  color: var(--text-tertiary);
+  display: flex;
+  justify-content: space-between;
+}
+.hud__xp-meta strong { color: var(--text-secondary); font-weight: var(--fw-medium); }
+
+/* ---------- Streak cell ---------- */
+.hud__streak-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+.hud__streak-flame {
+  font-size: 24px;
+  filter: drop-shadow(0 0 6px rgba(239,68,68,0.6));
+  animation: hud-flame 1.6s ease-in-out infinite;
+}
+@keyframes hud-flame {
+  0%, 100% { transform: scale(1) rotate(-3deg); }
+  50%      { transform: scale(1.08) rotate(3deg); }
+}
+.hud__streak-days {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: var(--fw-bold);
+  color: var(--amber-400);
+  line-height: 1;
+}
+.hud__streak-tier {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+/* ---------- Today progress ---------- */
+.hud__today {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+.hud__today-ring {
+  --pct: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-pill);
+  background:
+    conic-gradient(var(--mint-500) calc(var(--pct) * 1%), var(--neutral-800) 0);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--dur-mod) var(--ease-std);
+  flex-shrink: 0;
+}
+.hud__today-ring::after {
+  content: '';
+  position: absolute;
+  width: 36px; height: 36px;
+  border-radius: var(--r-pill);
+  background: var(--bg-elevated);
+}
+.hud__today-ring { position: relative; }
+.hud__today-ring__label {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+}
+.hud__today-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.hud__today-text strong {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+}
+.hud__today-text span {
+  font-size: var(--fs-caption);
+  color: var(--text-tertiary);
+}
+
+/* ---------- Combo ---------- */
+.hud__combo-label {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  color: var(--text-secondary);
+}
+.hud__combo[data-active="true"] .hud__combo-label { color: var(--mint-400); }
+.hud__combo-meter {
+  display: flex;
+  gap: 3px;
+  margin-top: 2px;
+}
+.hud__combo-pip {
+  flex: 1;
+  height: 5px;
+  border-radius: var(--r-pill);
+  background: var(--neutral-800);
+  transition: background var(--dur-base) var(--ease-std), box-shadow var(--dur-base) var(--ease-std);
+}
+.hud__combo-pip.on1 { background: var(--mint-400); }
+.hud__combo-pip.on2 { background: var(--info-400); }
+.hud__combo-pip.on3 { background: var(--warning-400); box-shadow: 0 0 6px var(--warning-400); }
+.hud__combo-pip.on4 { background: var(--pink-400);    box-shadow: 0 0 8px var(--pink-400); }
+.hud__combo-pip.on5 { background: var(--violet-400);  box-shadow: 0 0 10px var(--violet-400); }

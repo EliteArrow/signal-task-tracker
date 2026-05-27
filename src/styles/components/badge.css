@@ -1,0 +1,51 @@
+/* =============================================================================
+   Badges — pill chips for status / priority.
+   ============================================================================= */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  height: 22px;
+  padding: 0 var(--s-2);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-overline);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.badge .dot {
+  width: 6px; height: 6px;
+  border-radius: var(--r-pill);
+  background: currentColor;
+}
+
+.badge-success { background: var(--accent-soft);    color: var(--teal-300); }
+.badge-danger  { background: var(--brand-soft);     color: var(--red-300); }
+.badge-warning { background: var(--brand-soft);     color: var(--red-300); }   /* no orange in palette → use red */
+.badge-info    { background: var(--accent-soft);    color: var(--teal-300); } /* no blue in palette → use teal */
+.badge-neutral { background: var(--bg-elevated);    color: var(--text-secondary); }
+.badge-brand   { background: var(--brand-soft);     color: var(--red-300); border: 1px solid var(--brand-border); }
+
+/* Priority chip (text + flag) */
+.prio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1_5, 6px);
+  font-size: var(--fs-overline);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.prio .flag {
+  width: 8px; height: 8px; border-radius: 2px;
+  background: var(--priority-p3);
+}
+.prio-p1 .flag { background: var(--priority-p1); }
+.prio-p2 .flag { background: var(--priority-p2); }
+.prio-p3 .flag { background: var(--priority-p3); }
+.prio-p4 .flag { background: var(--priority-p4); }
+.prio-p1 { color: var(--priority-p1); }
+.prio-p2 { color: var(--priority-p2); }
+.prio-p3 { color: var(--priority-p3); }
+.prio-p4 { color: var(--text-tertiary); }

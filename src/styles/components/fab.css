@@ -1,0 +1,86 @@
+/* =============================================================================
+   FAB — floating "Add" button (mobile only — desktop has inline add).
+   ============================================================================= */
+.fab {
+  position: fixed;
+  right: var(--s-5);
+  bottom: calc(var(--s-5) + env(safe-area-inset-bottom));
+  z-index: var(--z-sticky);
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--brand);
+  color: var(--text-on-brand);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+  transition: transform var(--dur-base) var(--ease-spring);
+}
+.fab:hover { transform: scale(1.08); background: var(--brand-hover); }
+.fab:active { transform: scale(0.96); }
+.fab .material-symbols-rounded { font-size: 28px; }
+
+@media (min-width: 1024px) {
+  .fab { display: none; }
+}
+
+/* Quick-add overlay (FAB target) */
+.quickadd-overlay {
+  position: fixed; inset: 0; z-index: var(--z-modal);
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: var(--s-4);
+  padding-bottom: calc(var(--s-4) + env(safe-area-inset-bottom));
+}
+.quickadd-overlay[data-open="true"] { display: flex; animation: qa-fade var(--dur-base) var(--ease-std); }
+@keyframes qa-fade { from { opacity: 0; } to { opacity: 1; } }
+
+.quickadd-sheet {
+  width: 100%;
+  max-width: 480px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-xl);
+  padding: var(--s-5);
+  box-shadow: var(--shadow-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  animation: qa-rise var(--dur-base) var(--ease-spring);
+}
+@keyframes qa-rise {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+.quickadd-sheet__header {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.quickadd-sheet__title {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-semibold);
+}
+
+/* Preset target indicator (shown when opened via + on a day cell) */
+.qa-preset {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-3);
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-border);
+  border-radius: var(--r-md);
+  color: var(--crimson-300);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-medium);
+}
+.qa-preset .material-symbols-rounded {
+  font-size: 18px;
+  color: var(--brand);
+}

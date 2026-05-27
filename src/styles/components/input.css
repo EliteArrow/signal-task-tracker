@@ -1,0 +1,49 @@
+/* =============================================================================
+   Input — dark surfaces, crimson focus.
+   ============================================================================= */
+.input {
+  width: 100%;
+  height: 40px;
+  padding: 0 var(--s-3);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-md);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1;
+  transition: border-color var(--dur-fast), background var(--dur-fast), box-shadow var(--dur-fast);
+}
+.input::placeholder { color: var(--text-tertiary); }
+.input:hover { border-color: var(--border-strong); background: var(--bg-hover); }
+.input:focus-visible,
+.input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--bg-hover);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.input-with-icon { position: relative; }
+.input-with-icon .material-symbols-rounded {
+  position: absolute;
+  left: 12px; top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-tertiary);
+  font-size: 18px;
+  pointer-events: none;
+}
+.input-with-icon .input { padding-left: 38px; }
+
+.select {
+  composes: input;
+  height: 40px;
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-md);
+}
+.select:hover { border-color: var(--border-strong); }
+.select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+
+.input-lg { height: 48px; font-size: var(--fs-body-lg); }

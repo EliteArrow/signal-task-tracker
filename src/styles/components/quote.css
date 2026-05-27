@@ -1,0 +1,105 @@
+/* =============================================================================
+   Daily quote — cinematic italic serif at the top of home.
+   Sized so the quote sits in 2–3 lines, not eight.
+   ============================================================================= */
+.quote {
+  position: relative;
+  padding: var(--s-5) 0 var(--s-4);
+  margin-bottom: var(--s-3);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.quote__body {
+  margin: 0;
+  max-width: 60ch;       /* wider — fewer line breaks */
+}
+
+.quote__text {
+  font-family: 'Fraunces', 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 600;
+  font-optical-sizing: auto;
+  font-variation-settings: "opsz" 144, "SOFT" 50;  /* Fraunces optical settings */
+  font-size: clamp(22px, 2.4vw, 36px);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  margin: 0;
+  text-wrap: balance;
+  min-height: 1.4em;
+}
+
+.quote__text--loading {
+  color: var(--text-tertiary);
+  font-style: normal;
+  font-family: var(--font-sans);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-body);
+  letter-spacing: 0;
+}
+
+.quote__attr {
+  margin-top: var(--s-3);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-sm);
+  color: var(--text-tertiary);
+  font-weight: var(--fw-medium);
+  font-style: normal;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.quote__attr::before {
+  content: '—';
+  color: var(--text-tertiary);
+  margin-right: var(--s-1);
+}
+.quote__author {
+  color: var(--text-secondary);
+  font-weight: var(--fw-semibold);
+}
+.quote__source {
+  color: var(--text-tertiary);
+  font-style: italic;
+}
+.quote__source:not(:empty)::before {
+  content: '· ';
+  margin-right: 2px;
+  font-style: normal;
+}
+
+.quote__refresh {
+  position: absolute;
+  top: var(--s-5);
+  right: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-md);
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-tertiary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.4;
+  transition: opacity var(--dur-fast), background var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast);
+}
+.quote:hover .quote__refresh { opacity: 1; }
+.quote__refresh:hover {
+  background: var(--bg-elevated);
+  border-color: var(--accent);
+  color: var(--accent);
+  opacity: 1;
+}
+.quote__refresh .material-symbols-rounded { font-size: 18px; }
+.quote__refresh[data-loading="true"] .material-symbols-rounded {
+  animation: quote-spin 800ms linear infinite;
+}
+@keyframes quote-spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+
+@media (max-width: 640px) {
+  .quote { padding: var(--s-4) 0 var(--s-3); }
+  .quote__attr { margin-top: var(--s-2); font-size: var(--fs-caption); }
+}

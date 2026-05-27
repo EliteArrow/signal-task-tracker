@@ -1,0 +1,43 @@
+/* =============================================================================
+   Hero — compact time-of-day greeting, sits between HUD and quick-add
+   ============================================================================= */
+.hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+}
+
+.hero__title {
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+.hero__title .grad {
+  background: linear-gradient(135deg, var(--mint-300), var(--mint-500), var(--violet-400));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero__sub {
+  color: var(--text-tertiary);
+  font-size: var(--fs-body-sm);
+  margin-top: 2px;
+}
+
+.hero__date {
+  font-family: var(--font-mono);
+  font-size: var(--fs-body-sm);
+  color: var(--text-tertiary);
+  text-align: right;
+}
+
+@media (min-width: 768px) {
+  .hero__title { font-size: 28px; line-height: 34px; }
+}
+@media (max-width: 480px) {
+  .hero__date { display: none; }
+}

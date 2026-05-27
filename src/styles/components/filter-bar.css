@@ -1,0 +1,152 @@
+/* =============================================================================
+   Filter bar — hidden by default; toggle from topbar.
+   Inline-add styling kept here.
+   ============================================================================= */
+.filter-bar {
+  display: none;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+  align-items: center;
+  padding: var(--s-3) var(--s-4);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-md);
+}
+.filter-bar[data-open="true"] { display: flex; }
+
+.filter-bar__label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  height: 28px;
+  padding: 0 var(--s-3);
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--text-tertiary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+  transition: background var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast);
+}
+.filter-chip:hover { background: var(--bg-elevated); color: var(--text-secondary); }
+.filter-chip__flag {
+  width: 8px; height: 8px; border-radius: 2px;
+}
+
+.filter-chip[data-prio="p1"][aria-pressed="true"] { background: rgba(239,68,68,0.16); border-color: rgba(239,68,68,0.4); color: var(--danger-400); }
+.filter-chip[data-prio="p2"][aria-pressed="true"] { background: rgba(249,115,22,0.16); border-color: rgba(249,115,22,0.4); color: var(--priority-p2); }
+.filter-chip[data-prio="p3"][aria-pressed="true"] { background: rgba(99,102,241,0.16); border-color: rgba(99,102,241,0.4); color: var(--priority-p3); }
+.filter-chip[data-prio="p4"][aria-pressed="true"] { background: var(--bg-elevated); border-color: var(--border-strong); color: var(--text-secondary); }
+.filter-chip[data-prio="p1"] .filter-chip__flag { background: var(--priority-p1); }
+.filter-chip[data-prio="p2"] .filter-chip__flag { background: var(--priority-p2); }
+.filter-chip[data-prio="p3"] .filter-chip__flag { background: var(--priority-p3); }
+.filter-chip[data-prio="p4"] .filter-chip__flag { background: var(--priority-p4); }
+
+/* =============================================================================
+   Inline add (AI-powered) — visually distinct from task cards.
+   - Larger height, gradient backdrop (teal + red wash)
+   - Sparkle icon at left signals "AI"
+   - Enter-hint chip on the right
+   - Glow on focus
+   ============================================================================= */
+.inline-add {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: 0 var(--s-4);
+  height: 68px;
+  background:
+    linear-gradient(135deg,
+      rgba(20, 184, 166, 0.07) 0%,
+      rgba(20, 184, 166, 0.015) 55%,
+      rgba(229, 9, 20, 0.04) 100%
+    ),
+    var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-xl);
+  transition: border-color var(--dur-base), box-shadow var(--dur-base), background var(--dur-fast);
+}
+.inline-add:hover {
+  border-color: var(--accent-border);
+}
+.inline-add:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft), 0 12px 36px rgba(20, 184, 166, 0.12);
+}
+
+.inline-add__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-md);
+  background: var(--accent-soft);
+  color: var(--accent);
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 12px var(--accent-glow));
+  font-size: 22px !important;
+}
+.inline-add:focus-within .inline-add__icon {
+  animation: ai-sparkle 1.6s var(--ease-std) infinite;
+}
+@keyframes ai-sparkle {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  35%      { transform: scale(1.12) rotate(8deg); }
+  70%      { transform: scale(0.96) rotate(-4deg); }
+}
+
+.inline-add__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-lg);
+  font-weight: var(--fw-medium);
+}
+.inline-add__input::placeholder {
+  color: var(--text-tertiary);
+  font-weight: var(--fw-regular);
+  font-style: italic;
+}
+.inline-add__input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.inline-add__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-tertiary);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-sm);
+  padding: 4px var(--s-2);
+  letter-spacing: 0.05em;
+}
+@media (max-width: 640px) {
+  .inline-add { height: 56px; padding: 0 var(--s-3); }
+  .inline-add__icon { width: 30px; height: 30px; font-size: 18px !important; }
+  .inline-add__input { font-size: var(--fs-body); }
+  .inline-add__hint { display: none; }
+}

@@ -1,0 +1,113 @@
+/* =============================================================================
+   Sandbox — permanent side panel.
+   ============================================================================= */
+.sandbox {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-lg);
+  padding: var(--s-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.sandbox__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.sandbox__title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-semibold);
+  margin: 0;
+  letter-spacing: -0.015em;
+}
+.sandbox__title .material-symbols-rounded {
+  font-size: 22px;
+  color: var(--brand);
+}
+.sandbox__count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-tertiary);
+  background: var(--bg-elevated);
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border-default);
+  font-weight: var(--fw-semibold);
+}
+
+.sandbox__add {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 0 var(--s-3);
+  height: 40px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-md);
+  transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+.sandbox__add .material-symbols-rounded {
+  color: var(--text-tertiary);
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.sandbox__add input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-sm);
+}
+.sandbox__add input::placeholder { color: var(--text-tertiary); }
+.sandbox__add:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+/* The wrapper already shows focus state — kill the inner input's own ring
+   so we don't get a compounded glow. */
+.sandbox__add input:focus,
+.sandbox__add input:focus-visible {
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  border-color: transparent;
+}
+
+.sandbox__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+/* Smaller task cards in sandbox */
+.sandbox__list .task { padding: var(--s-3) var(--s-4); }
+.sandbox__list .task-title { font-size: var(--fs-body); }
+
+.sandbox__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-2);
+  color: var(--text-tertiary);
+  font-style: italic;
+  font-size: var(--fs-body-sm);
+  padding: var(--s-6) var(--s-2);
+  text-align: center;
+}
+.sandbox__empty .material-symbols-rounded {
+  font-size: 36px;
+  color: var(--border-strong);
+}

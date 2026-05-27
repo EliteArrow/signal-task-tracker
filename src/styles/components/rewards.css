@@ -1,0 +1,43 @@
+/* =============================================================================
+   Rewards — confetti + ring-pulse on task completion (green theme).
+   ============================================================================= */
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-tooltip);
+  overflow: hidden;
+}
+
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  will-change: transform, opacity;
+  animation: confetti-fall var(--dur, 900ms) cubic-bezier(0.2, 0.6, 0.4, 1) forwards;
+}
+@keyframes confetti-fall {
+  0%   { transform: translate3d(0,0,0) rotate(0deg);  opacity: 1; }
+  100% { transform: translate3d(var(--dx, 0), var(--dy, 120vh), 0) rotate(var(--rot, 540deg)); opacity: 0; }
+}
+
+.ring-pulse {
+  position: fixed;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  border: 2px solid var(--success-500);
+  border-radius: var(--r-pill);
+  pointer-events: none;
+  animation: ring-explode var(--dur-reward) var(--ease-std) forwards;
+}
+@keyframes ring-explode {
+  0%   { transform: scale(0.8); opacity: 0.9; }
+  100% { transform: scale(6);   opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti { display: none; }
+  .ring-pulse { animation-duration: 0.01ms; opacity: 0; }
+}

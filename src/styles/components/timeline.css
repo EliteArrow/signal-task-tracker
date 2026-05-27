@@ -1,0 +1,189 @@
+/* =============================================================================
+   Timeline view — Structured-style hourly day timeline.
+   Hour grid on the left (6 AM – 11 PM), task blocks anchored at their start
+   time with height = duration. "Now" line shows current time when on Today.
+   ============================================================================= */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+}
+
+.timeline__grid {
+  position: relative;
+  padding-left: 68px;
+  border-left: 1px solid var(--border-subtle);
+  margin-left: 8px;
+}
+
+/* Hour rows — absolute-positioned labels + horizontal grid lines. */
+.timeline__hour {
+  position: absolute;
+  left: -68px;
+  width: 100%;
+  height: 1px;
+  background: var(--border-subtle);
+  pointer-events: none;
+}
+.timeline__hour-label {
+  position: absolute;
+  left: 0;
+  top: -8px;
+  width: 60px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-tertiary);
+  text-align: right;
+  padding-right: 12px;
+  letter-spacing: 0.04em;
+  background: var(--bg-canvas);  /* hide the grid line under the label */
+}
+
+/* Half-hour subtle marks (purely decorative dotted line every 30 min) */
+.timeline__grid::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 63px,
+    rgba(255,255,255,0.02) 63px,
+    rgba(255,255,255,0.02) 64px
+  );
+  pointer-events: none;
+}
+
+/* Now line + label */
+.timeline__now {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--brand);
+  z-index: 5;
+  box-shadow: 0 0 14px var(--brand-glow);
+}
+.timeline__now::before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: -5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--brand);
+  box-shadow: 0 0 0 4px rgba(229, 9, 20, 0.16);
+}
+.timeline__now-label {
+  position: absolute;
+  right: 8px;
+  top: -10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: var(--fw-bold);
+  color: var(--brand);
+  background: var(--bg-canvas);
+  padding: 1px 6px;
+  border-radius: var(--r-sm);
+  letter-spacing: 0.04em;
+}
+
+/* Task blocks — positioned absolutely within .timeline__grid */
+.timeline__block {
+  position: absolute;
+  left: 4px;
+  right: 0;
+  text-align: left;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--r-md);
+  padding: var(--s-2) var(--s-3);
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 2;
+  transition:
+    transform var(--dur-fast),
+    border-color var(--dur-fast),
+    box-shadow var(--dur-base);
+  font-family: var(--font-sans);
+}
+.timeline__block:hover {
+  transform: translateX(2px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+  z-index: 4;
+}
+.timeline__block:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.timeline__block[data-prio="p1"] {
+  border-left-color: var(--brand);
+  background: linear-gradient(90deg, rgba(229, 9, 20, 0.10) 0%, var(--bg-surface) 60%);
+}
+.timeline__block[data-prio="p2"] { border-left-color: var(--red-400); }
+.timeline__block[data-prio="p3"] { border-left-color: var(--accent); }
+.timeline__block[data-prio="p4"] { border-left-color: var(--neutral-400); }
+
+.timeline__block[data-done="true"] {
+  opacity: 0.55;
+}
+.timeline__block[data-done="true"] .timeline__block-title {
+  text-decoration: line-through;
+}
+
+.timeline__block-title {
+  font-size: 14px;
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+  margin: 0;
+  letter-spacing: -0.01em;
+  /* clamp to one line — taller blocks get more space via meta */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.timeline__block-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin: 2px 0 0;
+  letter-spacing: 0.02em;
+}
+
+/* For very short blocks, hide the meta line to avoid overflow */
+.timeline__block[style*="height: 28px"] .timeline__block-meta,
+.timeline__block[style*="height: 30px"] .timeline__block-meta { display: none; }
+
+/* Unscheduled list under the timeline */
+.timeline__unscheduled {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.timeline__unscheduled-title {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.015em;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin: 0;
+}
+.timeline__unscheduled-title::before {
+  content: '';
+  width: 4px;
+  height: 18px;
+  background: var(--text-tertiary);
+  border-radius: 2px;
+}
+
+@media (max-width: 640px) {
+  .timeline__grid { padding-left: 56px; }
+  .timeline__hour { left: -56px; }
+  .timeline__hour-label { width: 48px; padding-right: 8px; }
+}

@@ -1,0 +1,62 @@
+/* =============================================================================
+   Today header — cinematic Bebas Neue title block.
+   Inspired by streaming-platform hero blocks (Netflix, HBO).
+   ============================================================================= */
+.today-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: var(--s-4);
+  padding: var(--s-6) 0 var(--s-4);
+}
+
+.today-header__heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  min-width: 0;
+}
+
+.today-header__title {
+  font-family: var(--font-display);
+  font-weight: 400;          /* Bebas Neue has just one weight */
+  font-size: var(--fs-display-1);
+  line-height: var(--lh-display);
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+  margin: 0;
+  /* Subtle text-shadow for cinematic depth */
+  text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+.today-header__sub {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-normal);
+  color: var(--text-tertiary);
+  letter-spacing: 0;
+}
+.today-header__sub strong {
+  color: var(--text-secondary);
+  font-weight: var(--fw-semibold);
+}
+
+.today-header__nav {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding-bottom: var(--s-2);
+}
+.today-header__nav .btn { color: var(--text-tertiary); }
+.today-header__nav .btn:hover { color: var(--text-primary); }
+.today-header__nav[hidden] { display: none; }
+
+@media (max-width: 768px) {
+  .today-header__title { font-size: var(--fs-display-2); }
+  .today-header { padding: var(--s-4) 0 var(--s-2); }
+}
+@media (max-width: 480px) {
+  .today-header__title { font-size: 48px; line-height: 1; }
+  .today-header { grid-template-columns: 1fr; gap: var(--s-3); }
+  .today-header__nav { justify-self: start; padding-bottom: 0; }
+}
